@@ -1,0 +1,157 @@
+# ===============================================================================================
+# The following shows the last analyze fail log message.
+# ===============================================================================================
+
+----------------------------------------------------
+- Caught exception:
+----------------------------------------------------
+OSError: Mindspore can not compile temporary source code in terminal. Please write source code to a python file and run the file.
+
+At:
+  /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/_extends/parse/parser.py(1215): parse
+  /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/common/api.py(674): compile
+  /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/common/api.py(579): __call__
+  /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/common/api.py(188): wrapper
+  /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/common/api.py(960): staging_specialize
+  <stdin>(15): <module>
+
+
+----------------------------------------------------
+- The Traceback of Net Construct Code:
+----------------------------------------------------
+# 0 In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:372, 33~35
+                    return grad_(fn)(*args, **kwargs)
+                                 ^~
+
+# ===============================================================================================
+# The following shows the IR when the function graphs evaluation fails to help locate the problem.
+# You can search the last ------------------------> to the node which is evaluated failure.
+# Refer to https://www.mindspore.cn/search?inputValue=analyze_fail.ir to get more instructions.
+# ===============================================================================================
+
+# IR entry: @after_grad_3
+# Total subgraphs: 0
+
+# Total params: 2
+# Params:
+%para1_args0: <null>
+%para2_args1: <null>
+
+subgraph attr:
+subgraph instance: after_grad_3 : 0xaaab2ce05540
+# In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:370~372, 16~53/                @jit(input_signature=dynamic_shape_inputs)/
+subgraph @after_grad_3() {
+  %0(CNode_9) = resolve(NameSpace[Entry: 'after_grad'], after_grad)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+  %1(CNode_10) = MakeTuple(%para1_args0, %para2_args1)
+      : (<Tensor[Float32], (4, 3, 3, 3)>, <Tensor[Float32], (2, 3, 8, 8)>) -> (<Tuple[Tensor[Float32]*2], TupleShape((4, 3, 3, 3), (2, 3, 8, 8))>)
+      #scope: (Default)
+  %2(CNode_11) = MakeTuple()
+      #scope: (Default)
+  %3(CNode_12) = MakeTuple()
+      #scope: (Default)
+  %4(CNode_13) = make_dict(%2, %3)
+      : (<Tuple[], TupleShape()>, <Tuple[], TupleShape()>) -> (<Dictionary[[],[]], NoShape>)
+      #scope: (Default)
+
+#------------------------> 0
+  %5(CNode_14) = DoUnpackCall(%0, %1, %4)
+      : (<Func, NoShape>, <Tuple[Tensor[Float32]*2], TupleShape((4, 3, 3, 3), (2, 3, 8, 8))>, <Dictionary[[],[]], NoShape>) -> (<null>)
+      #scope: (Default)
+  Return(%5)
+      : (<null>)
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:372, 20~53/                    return grad_(fn)(*args, **kwargs)/
+}
+# Order:
+#   1: @after_grad_3:CNode_9{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Entry: 'after_grad', [2]: ValueNode<Symbol> after_grad}
+#   2: @after_grad_3:CNode_14{[0]: ValueNode<Primitive> DoUnpackCall, [1]: CNode_9, [2]: CNode_10, [3]: CNode_13}
+#   3: @after_grad_3:CNode_15{[0]: ValueNode<Primitive> Return, [1]: CNode_14}
+
+
+subgraph attr:
+core: 1
+subgraph instance: UnpackCall_4 : 0xaaab2ce442a0
+
+subgraph @UnpackCall_4(%para0_Parameter_5, %para0_Parameter_6, %para0_Parameter_7) {
+  %0(CNode_16) = TupleGetItem(%para0_Parameter_6, I64(0))
+      : (<Tuple[Tensor[Float32]*2], TupleShape((4, 3, 3, 3), (2, 3, 8, 8))>, <Int64, NoShape>) -> (<Tensor[Float32], (4, 3, 3, 3)>)
+      #scope: (Default)
+  %1(CNode_17) = TupleGetItem(%para0_Parameter_6, I64(1))
+      : (<Tuple[Tensor[Float32]*2], TupleShape((4, 3, 3, 3), (2, 3, 8, 8))>, <Int64, NoShape>) -> (<Tensor[Float32], (2, 3, 8, 8)>)
+      #scope: (Default)
+
+#------------------------> 1
+  %2(CNode_18) = Parameter_5(%0, %1)
+      : (<Tensor[Float32], (4, 3, 3, 3)>, <Tensor[Float32], (2, 3, 8, 8)>) -> (<null>)
+      #scope: (Default)
+  Return(%2)
+      : (<null>)
+      #scope: (Default)
+}
+# Order:
+#   1: @UnpackCall_4:CNode_18{[0]: param_Parameter_5, [1]: CNode_16, [2]: CNode_17}
+#   2: @UnpackCall_4:CNode_19{[0]: ValueNode<Primitive> Return, [1]: CNode_18}
+
+
+subgraph attr:
+subgraph instance: after_grad_8 : 0xaaab2ce48620
+# In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:370~372, 16~53/                @jit(input_signature=dynamic_shape_inputs)/
+subgraph @after_grad_8(%para0_args0, %para0_args1) {
+  %0(CNode_20) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.composite.base..<after_grad>'], grad_)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:372, 27~32/                    return grad_(fn)(*args, **kwargs)/
+
+#------------------------> 2
+  %1(CNode_21) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.composite.base..<after_grad>'], fn)
+      : (<External, NoShape>, <External, NoShape>) -> (<null>)
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:372, 33~35/                    return grad_(fn)(*args, **kwargs)/
+  %2(CNode_22) = %0(%1)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:372, 27~36/                    return grad_(fn)(*args, **kwargs)/
+  %3(CNode_23) = MakeTuple(%para0_args0, %para0_args1)
+      : (<Tensor[Float32], (4, 3, 3, 3)>, <Tensor[Float32], (2, 3, 8, 8)>) -> (<null>)
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:371, 32~36/                def after_grad(*args, **kwargs):/
+  %4(CNode_24) = MakeTuple()
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:371, 40~46/                def after_grad(*args, **kwargs):/
+  %5(CNode_25) = MakeTuple()
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:371, 40~46/                def after_grad(*args, **kwargs):/
+  %6(CNode_26) = make_dict(%4, %5)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:371, 40~46/                def after_grad(*args, **kwargs):/
+  %7(CNode_27) = DoUnpackCall(%2, %3, %6)
+      : (<null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:372, 27~53/                    return grad_(fn)(*args, **kwargs)/
+  Return(%7)
+      : (<null>)
+      #scope: (Default)
+      # In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.10/site-packages/mindspore/ops/composite/base.py:372, 20~53/                    return grad_(fn)(*args, **kwargs)/
+}
+# Order:
+#   1: @after_grad_8:CNode_20{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.composite.base..<after_grad>', [2]: ValueNode<Symbol> grad_}
+#   2: @after_grad_8:CNode_21{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.composite.base..<after_grad>', [2]: ValueNode<Symbol> fn}
+#   3: @after_grad_3:CNode_28{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   4: @after_grad_8:CNode_22{[0]: CNode_20, [1]: CNode_21}
+#   5: @after_grad_8:CNode_27{[0]: ValueNode<Primitive> DoUnpackCall, [1]: CNode_22, [2]: CNode_23, [3]: CNode_26}
+#   6: @after_grad_8:CNode_29{[0]: ValueNode<Primitive> Return, [1]: CNode_27}
+
+
+# ===============================================================================================
+# The total of function graphs in evaluation stack: 3/4 (Ignored 1 internal frames).
+# ===============================================================================================
+
+
+# ===============================================================================================
+# The rest function graphs are the following:
+# ===============================================================================================
+No more function graphs.
+
